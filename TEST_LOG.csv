@@ -1,0 +1,10 @@
+Test_ID,Environment,Expected,Actual,Status,Evidence
+T01,Browser 375px,No overflow; reference spacing and font sizes within 5%,"scrollWidth=375px (no overflow); container=351px; card padding=16px; h1=28px/34px; body=16px/24px; gaps exact except CTA-to-rule 24.5px (+2.1%) and rule-to-footer 15.5px (-3.1%), all within 5%",PASS,EVIDENCE/browser_375.png
+T02,Browser 480px,Readable without horizontal scrolling,"scrollWidth=480px (no overflow); container=456px; mobile 16px card padding and 28px/34px headline active; all text and CTA (424x48px) legible",PASS,EVIDENCE/browser_480.png
+T03,Browser 768px,Container <=600px,"scrollWidth=768px (no overflow); container=600px centered; desktop 24px card padding and 32px/38px headline active",PASS,EVIDENCE/browser_768.png
+T04,Browser 1440px,Reference spacing and font sizes within 5%,"scrollWidth=1440px (no overflow); container=600px; card padding=24px; h1=32px/38px; body=16px/24px; CTA=552x48px; gaps exact except CTA-to-rule 24.5px (+2.1%) and rule-to-footer 15.5px (-3.1%), all within 5%",PASS,EVIDENCE/browser_1440.png
+T05,Local preview,Both images load and all four CTA and two footer links open correct pages,"Both images loaded (logo.png 320x80 natural -> 160x40; hero.jpg 1120x440 natural -> fluid 1120:440); L01-L06 all opened expected pages with matching titles",PASS,EVIDENCE/browser_1440.png; index.html
+T06,Source inspection,"Inline base CSS, alt text, no deprecated tags","Nested role=presentation tables; semantic h1/h2/h3/p; inline base CSS + minimal 480px media query; descriptive alt text on both images; no external CSS, scripts, flex, grid, font, or center tags; 2-space indentation",PASS,index.html
+T07,Gmail,Actual rendering if accessible,No authenticated Gmail mailbox or live mailing performed in local preview environment,NOT_TESTED,N/A
+T08,Outlook,Actual rendering if accessible,No authenticated Outlook mailbox or live mailing performed in local preview environment (Outlook MSO wrapper included in markup),NOT_TESTED,N/A
+T09,Apple Mail,Actual rendering if accessible,Apple Mail unavailable on Windows 10/11 test host (requires macOS/iOS),NOT_TESTED,N/A

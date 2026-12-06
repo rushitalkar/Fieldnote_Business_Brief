@@ -1,0 +1,86 @@
+TECHNICAL TESTING REPORT
+Fieldnote Business Brief — Responsive HTML Newsletter
+Job ID: WvY673A5w0bbTeZGZS83
+Date: 06 December 2026
+
+1. ENVIRONMENT AND CLIENT VERSIONS
+- Browser tested: Google Chrome 158.0.8127.108 (Windows 10/11 x64, HeadlessChrome/158.0.0.0 via Chrome DevTools Protocol)
+- Viewports tested: 375x812, 480x850, 768x950, 1440x950 (full-page screenshots captured in EVIDENCE/)
+- Email clients:
+  - Gmail: NOT_TESTED (no authenticated Gmail mailbox or live send performed; no actual mailing required)
+  - Outlook: NOT_TESTED (no authenticated Outlook mailbox/account configured for live email rendering; MSO conditional table wrapper included in index.html)
+  - Apple Mail: NOT_TESTED (unavailable on Windows host; requires macOS/iOS)
+
+2. IMPLEMENTATION AND SOURCE INSPECTION (T06)
+- Structure: Nested HTML presentation tables (role="presentation", cellspacing="0", cellpadding="0", border="0") with semantic <h1>, <h2>, <h3>, and <p> elements.
+- CSS strategy: Inline base CSS across all layout cells, typography, links, and CTA button, paired with a single minimal @media only screen and (max-width: 480px) override in <head> for mobile card padding (16px) and mobile headline sizing (28px/34px).
+- Compliance: No external CSS, no <script>, no flexbox, no CSS grid, no deprecated <font> or <center> tags, and consistent 2-space indentation throughout index.html.
+- Assets:
+  - images/logo.png: 320x80px (2x Retina), 3,147 bytes, rendered at 160x40px, alt="Fieldnote Business Brief"
+  - images/hero.jpg: 1120x440px (2x Retina, 1120:440 aspect ratio), 28,311 bytes, fluid width (max-width: 552px, height: auto), alt="Illustrated mountain landscape with a workflow chart"
+
+3. MEASURED TYPOGRAPHY, LAYOUT, AND SPACING (T01-T04)
+All values below were measured directly via getComputedStyle() and getBoundingClientRect() in Google Chrome 158.0.8127.108.
+
+A. Layout & Container Dimensions
+- Outer background: #F4F0E7 (rgb(244, 240, 231))
+- Outer margins/padding: 24px vertical, 12px horizontal on all viewports
+- Container background: #FFFFFF (rgb(255, 255, 255))
+- 375px viewport: scrollWidth=375px (0px overflow), container width=351px, card padding=16px, hero=319x125.31px, CTA=319x48px
+- 480px viewport: scrollWidth=480px (0px overflow), container width=456px, card padding=16px, hero=424x166.56px, CTA=424x48px
+- 768px viewport: scrollWidth=768px (0px overflow), container width=600px, card padding=24px, hero=552x216.84px, CTA=552x48px
+- 1440px viewport: scrollWidth=1440px (0px overflow), container width=600px, card padding=24px, hero=552x216.84px, CTA=552x48px
+
+B. Typography (Measured vs. Specification)
+- Eyebrow ("DECEMBER 2026 / ISSUE 01"): 12px / 16px, bold (700), #216B65 (spec: 12px/16px bold -> 0% diff)
+- Headline ("Make room for better work."):
+  - Desktop (768px, 1440px): 32px / 38px, bold (700), #183B43 (spec: 32px/38px -> 0% diff)
+  - Mobile (375px, 480px): 28px / 34px, bold (700), #183B43 (spec: 28px/34px -> 0% diff)
+- Body copy & item descriptions: 16px / 24px, #253B40 (spec: 16px/24px -> 0% diff)
+- Section heading ("Three ideas to try this month"): 22px / 28px, bold (700), #183B43 (spec: 22px/28px -> 0% diff)
+- Item headings (01, 02, 03): 18px / 24px, bold (700), #216B65 (spec: 18px/24px -> 0% diff)
+- CTA button ("Explore the resource guide"): 16px bold (700), #FFFFFF on #216B65, 48px height, 6px border-radius, full content width (spec: 48px height, 6px radius, 16px bold -> 0% diff)
+- Footer brand & tagline: 12px / 18px (spec: 12px/18px -> 0% diff)
+- Footer preference link ("Email preferences"): 12px / 18px, #216B65, underlined, on its own line (spec: 12px/18px teal underlined -> 0% diff)
+
+C. Vertical Spacing Gaps (Measured at 375px and 1440px vs. Specification)
+- After logo: 16px (spec: 16px -> 0.0%)
+- After eyebrow: 8px (spec: 8px -> 0.0%)
+- After headline: 12px (spec: 12px -> 0.0%)
+- Before hero: 20px (spec: 20px -> 0.0%)
+- After hero: 24px (spec: 24px -> 0.0%)
+- After section title: 12px (spec: 12px -> 0.0%)
+- Between item title and body (Items 01, 02, 03): 4px (spec: 4px -> 0.0%)
+- After each item (Items 01, 02, 03): 16px (spec: 16px -> 0.0%)
+- After CTA to footer rule: 24.5px (spec: 24px -> +2.1%, within 5% tolerance; 0.5px reflects top half of 1px rule boundary)
+- After footer rule to footer text: 15.5px (spec: 16px -> -3.1%, within 5% tolerance)
+
+4. LINK AND IMAGE VERIFICATION (T05)
+- Logo image: images/logo.png loaded (complete=true, naturalWidth=320, naturalHeight=80)
+- Hero image: images/hero.jpg loaded (complete=true, naturalWidth=1120, naturalHeight=440)
+- L01 ("01 Simplify your weekly review" -> pages/weekly-review.html): opened; title="Weekly review worksheet"
+- L02 ("02 Make handoffs clearer" -> pages/handoffs.html): opened; title="Handoff checklist"
+- L03 ("03 Protect focus time" -> pages/focus.html): opened; title="Focus time guide"
+- L04 ("Explore the resource guide" -> pages/resources.html): opened; title="Weekly workflow guide"
+- L05 ("Fieldnote Business Brief" -> pages/about.html): opened; title="About Fieldnote Business Brief"
+- L06 ("Email preferences" -> pages/preferences.html): opened; title="Email preferences"
+
+5. LIMITATIONS
+- Browser verification confirms HTML/CSS layout, responsiveness, typography, spacing, and local asset/link resolution in Chromium, but does not substitute for live email-client rendering tests.
+- Gmail, Outlook, and Apple Mail were not tested live (T07-T09 marked NOT_TESTED) because no authenticated mail accounts/macOS host were used and no actual mailing was performed.
+- Local relative paths (images/* and pages/*) are used for local preview and must be replaced with absolute HTTPS URLs before campaign dispatch.
+
+6. LOCAL-TO-HTTPS ASSET REPLACEMENT GUIDANCE
+Before sending this template through an Email Service Provider (ESP) or mail client:
+1. Host images on a reliable public HTTPS CDN or web server (e.g., https://cdn.example.com/fieldnote/dec-2026/).
+   - Replace src="images/logo.png" with src="https://cdn.example.com/fieldnote/dec-2026/logo.png"
+   - Replace src="images/hero.jpg" with src="https://cdn.example.com/fieldnote/dec-2026/hero.jpg"
+   - Verify both image URLs return HTTP 200 without authentication redirects, hotlink blocks, or query-string expiration tokens, and keep descriptive alt text intact for clients that block images by default.
+2. Host destination web pages on HTTPS and replace all six relative href attributes:
+   - pages/weekly-review.html -> https://example.com/fieldnote/weekly-review
+   - pages/handoffs.html -> https://example.com/fieldnote/handoffs
+   - pages/focus.html -> https://example.com/fieldnote/focus
+   - pages/resources.html -> https://example.com/fieldnote/resources
+   - pages/about.html -> https://example.com/fieldnote/about
+   - pages/preferences.html -> https://example.com/fieldnote/preferences (or ESP merge tag such as {{preferences_url}})
+3. Send a test campaign via your ESP to live Gmail, Outlook (Windows/Web), and Apple Mail inboxes to confirm image loading, link tracking, and dark-mode contrast prior to full send.
